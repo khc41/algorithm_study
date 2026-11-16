@@ -10,30 +10,32 @@
  */
 class Solution {
     fun maxLevelSum(root: TreeNode?): Int {
-        var sum = 0
-        var result = 1
-        var maxValue = Int.MIN_VALUE
-        var curDepth = 1
-        val q = ArrayDeque<Pair<TreeNode, Int>>()
-        q.addFirst(root!! to 1)
+        if (root == null) return 0
 
-        while (q.isNotEmpty()) {
-            val (node, depth) = q.removeLast()
+        var maxSum = Int.MIN_VALUE
+        var resultLevel = 1
+        var currentLevel = 1
 
-            if (curDepth < depth) {
-                if (sum > maxValue) {
-                    maxValue = sum
-                    result = curDepth
-                }
-                sum = 0
-                curDepth++
+        val queue = ArrayDeque<TreeNode>()
+        queue.addLast(root)
+
+        while (queue.isNotEmpty()) {
+            var levelSum = 0
+            repeat(queue.size) {
+                val node = queue.removeFirst()
+                levelSum += node.`val`
+
+                node.left?.let { queue.addLast(it) }
+                node.right?.let { queue.addLast(it) }
             }
 
-            sum += node.`val`
-
-            node.left?.let { q.addFirst(it to depth + 1) }
-            node.right?.let { q.addFirst(it to depth + 1) }
+            if (levelSum > maxSum) {
+                maxSum = levelSum
+                resultLevel = currentLevel
+            }
+            currentLevel++
         }
-        return if (sum > maxValue) curDepth++ else result
+
+        return resultLevel
     }
 }
