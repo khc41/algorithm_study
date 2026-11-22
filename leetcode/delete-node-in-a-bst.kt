@@ -10,31 +10,29 @@
  */
 class Solution {
     fun deleteNode(root: TreeNode?, key: Int): TreeNode? {
-        return delete(root, key)
-    }
+        val node = root ?: return null
 
-    fun delete(node: TreeNode?, key: Int): TreeNode? {
-        if (node == null) {
-            return node
-        }
-        if (node.`val` > key) {
-            node.left = delete(node.left, key)
-            return node
-        } else if (node.`val` < key) {
-            node.right = delete(node.right, key)
-            return node
-        } else {
-            if (node.left == null && node.right == null) return null
-            if (node.left == null && node.right != null) return node.right
-            if (node.left != null && node.right == null) return node.left
-
-            var candidate = node.right
-            while (candidate.left != null) {
-                candidate = candidate.left
+        return when {
+            node.`val` > key -> {
+                node.left = deleteNode(node.left, key)
+                node
             }
-            node.`val` = candidate.`val`
-            node.right = delete(node.right, node.`val`)
-            return node
+            node.`val` < key -> {
+                node.right = deleteNode(node.right, key)
+                node
+            }
+            else -> {
+                if (node.left == null) return node.right
+                if (node.right == null) return node.left
+
+                var candidate = node.right
+                while (candidate?.left != null) {
+                    candidate = candidate.left
+                }
+                node.`val` = candidate!!.`val`
+                node.right = deleteNode(node.right, node.`val`)
+                node
+            }
         }
     }
 }
