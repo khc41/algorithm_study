@@ -10,18 +10,13 @@
  */
 class Solution {
     fun searchBST(root: TreeNode?, `val`: Int): TreeNode? {
-        if (root == null) {
-            return root
-        }
-        val q = ArrayDeque<TreeNode>()
-        q.addFirst(root)
-        while (q.isNotEmpty()) {
-            val curr = q.removeLast()
-            if (curr.`val` == `val`) {
-                return curr
+        var curr = root
+        while (curr != null) {
+            curr = when {
+                curr.`val` == `val` -> return curr
+                `val` < curr.`val` -> curr.left
+                else -> curr.right
             }
-            curr.left?.let { q.addFirst(it) }
-            curr.right?.let { q.addFirst(it) }
         }
         return null
     }
