@@ -1,20 +1,20 @@
 class Solution {
     fun canVisitAllRooms(rooms: List<List<Int>>): Boolean {
-        val q = ArrayDeque<Int>()
-        val s = mutableSetOf<Int>()
-        for (i in rooms[0]) {
-            q.addFirst(i)
-            s.add(0)
-        }
-        while (q.isNotEmpty()) {
-            val curr = q.removeLast()
-            if (!s.contains(curr)) {
-                s.add(curr)
-                for (i in rooms[curr]) {
-                    q.addFirst(i)
+        val visited = BooleanArray(rooms.size)
+        var visitedCount = 0
+
+        fun dfs(curr: Int) {
+            visited[curr] = true
+            visitedCount++
+
+            for (nextRoom in rooms[curr]) {
+                if (!visited[nextRoom]) {
+                    dfs(nextRoom)
                 }
             }
         }
-        return rooms.size == s.size
+
+        dfs(0)
+        return visitedCount == rooms.size
     }
 }
